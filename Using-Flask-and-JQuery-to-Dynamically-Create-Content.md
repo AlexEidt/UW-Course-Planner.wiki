@@ -133,10 +133,10 @@ userInput: text
 ```
 url: "/your_method_here/",  
 ```
-from the JavaScript above? The first code fragment is the text that the user typed into the input form on your website. The second is the url for the method that you'll be accessing. 
+The first code fragment is the text that the user typed into the input form on your website. The second is the url for the method that you'll be accessing. 
 
 ```python
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__)
 
@@ -157,10 +157,10 @@ if __name__ == '__main__':
     app.run(debug=False)
 ```
 
-Now you successfully got user input from your website into Python! You can do a lot of things now. In the UW-Course-Tool, a prerequisite tree is created for the course from the user input. This is only useful if there is also a way to return data as well. This can be done using `jsonify'.
+Now you successfully got user input from your website into Python! You can do a lot of things now. In the UW-Course-Tool, a prerequisite tree is created for the course from the user input. This is only useful if there is also a way to return data as well. This can be done using `jsonify`.
 
 ```python
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__)
 
@@ -241,7 +241,9 @@ $(document).ready(function() {
         }).done(function(response) {
             $('#btn').attr('disabled', false);
             $('span').removeClass('spinner-border spinner-border-sm');
-            document.getElementById('returned_val').innerHTML = response.returned;
+            // Display the returned value
+            var returned_value = response.returned;
+            document.getElementById('returned_val').innerHTML = returned_value;
         });
     });
 });
