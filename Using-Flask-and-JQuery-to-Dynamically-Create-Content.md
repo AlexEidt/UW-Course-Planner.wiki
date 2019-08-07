@@ -30,6 +30,8 @@ Oftentimes, you'll want to do something with user input from your website. This 
 <button id="btn">Click Me!</button>
 ```
 
+![HTML Page](https://github.com/AlexEidt/UW-Course-Tool/blob/master/static/Images/SearchBoxExample.PNG)
+
 #### JavaScript
 
 To get the value the user typed in once the 'Click Me!' button is pressed, use the following JavaScript code:
